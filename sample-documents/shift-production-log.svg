@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300">
+  <rect width="1000" height="1300" fill="#f8f5ed"/>
+  <rect x="72" y="72" width="856" height="1120" rx="8" fill="#fffdf8" stroke="#2f3a45" stroke-width="4"/>
+  <text x="500" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#202936">Daily Production Log</text>
+  <text x="110" y="214" font-family="Comic Sans MS, Segoe Print, cursive" font-size="31" fill="#25364a">Date: 28-05-2026</text>
+  <text x="590" y="214" font-family="Comic Sans MS, Segoe Print, cursive" font-size="31" fill="#25364a">Shift: B</text>
+  <line x1="98" y1="244" x2="902" y2="244" stroke="#a5adba" stroke-width="2"/>
+  <text x="110" y="318" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Employee No: EMP-1048</text>
+  <text x="110" y="388" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Operation Code: OP-220</text>
+  <text x="110" y="458" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Machine: M-014</text>
+  <text x="110" y="528" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Work Order: WO-78219</text>
+  <text x="110" y="598" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Product: PRD-AX41</text>
+  <line x1="98" y1="650" x2="902" y2="650" stroke="#a5adba" stroke-width="2"/>
+  <text x="110" y="724" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Qty Produced: 860</text>
+  <text x="110" y="794" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Accepted: 842</text>
+  <text x="110" y="864" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Rejected: 18</text>
+  <text x="110" y="934" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Time Taken: 455 minutes</text>
+  <text x="110" y="1018" font-family="Comic Sans MS, Segoe Print, cursive" font-size="32" fill="#25364a">Supervisor: R. Sharma</text>
+  <path d="M106 1098 C220 1082, 280 1118, 390 1102 S582 1080, 708 1110 S842 1116, 902 1090" fill="none" stroke="#9ca3af" stroke-width="3"/>
+  <text x="110" y="1162" font-family="Arial, sans-serif" font-size="18" fill="#667085">Sample document for assignment demo</text>
+</svg>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiztelAI Workflow Automation Prototype</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script defer src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <span class="brand-mark">B</span>
+          <div>
+            <strong>BiztelAI Ops</strong>
+            <small>Document review desk</small>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item active" data-view="intake" type="button">Intake</button>
+          <button class="nav-item" data-view="review" type="button">Review</button>
+          <button class="nav-item" data-view="history" type="button">History</button>
+          <button class="nav-item" data-view="dashboard" type="button">Dashboard</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          OCR runs in the browser when available; fallback extraction keeps the demo usable offline.
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Manufacturing workflow automation</p>
+            <h1>Convert shop-floor documents into reviewable records</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="loadDemoBtn" type="button">Load demo document</button>
+            <button class="primary-button" id="saveRecordBtn" type="button" disabled>Save reviewed record</button>
+          </div>
+        </header>
+
+        <section class="view active" id="intakeView" aria-labelledby="intakeTitle">
+          <div class="section-head">
+            <div>
+              <h2 id="intakeTitle">Upload and extraction</h2>
+              <p>Upload a handwritten or semi-structured production sheet, then review the extracted operational fields.</p>
+            </div>
+            <div class="extract-state" id="extractState">Waiting for document</div>
+          </div>
+
+          <div class="intake-grid">
+            <section class="upload-panel" aria-label="Document upload">
+              <label class="drop-zone" id="dropZone">
+                <input id="fileInput" type="file" accept="image/*,.pdf" multiple />
+                <span class="drop-icon">+</span>
+                <strong>Drop files here or browse</strong>
+                <small>Images and PDFs are supported. Multiple files are added to upload history.</small>
+              </label>
+              <div class="upload-meta" id="uploadMeta"></div>
+            </section>
+
+            <section class="preview-panel" aria-label="Document preview">
+              <div class="panel-title-row">
+                <h3>Preview</h3>
+                <span id="previewName">No file selected</span>
+              </div>
+              <div class="preview-box" id="previewBox">
+                <p>Select a document to preview it here.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="reviewView" aria-labelledby="reviewTitle">
+          <div class="section-head">
+            <div>
+              <h2 id="reviewTitle">Review extracted record</h2>
+              <p>Correct uncertain fields before saving them into the operational record book.</p>
+            </div>
+            <div class="score-chip" id="overallConfidence">No extraction yet</div>
+          </div>
+          <div class="review-layout">
+            <form id="reviewForm" class="field-grid"></form>
+            <aside class="exceptions-panel">
+              <h3>Validation queue</h3>
+              <div id="exceptionList" class="exception-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="historyView" aria-labelledby="historyTitle">
+          <div class="section-head">
+            <div>
+              <h2 id="historyTitle">Search and history</h2>
+              <p>Find earlier uploads, saved records, and exceptions by work order, machine, employee, shift, or file name.</p>
+            </div>
+            <input class="search-input" id="searchInput" type="search" placeholder="Search records..." />
+          </div>
+          <div class="history-grid">
+            <section>
+              <h3>Saved records</h3>
+              <div id="recordList" class="record-list"></div>
+            </section>
+            <section>
+              <h3>Upload history</h3>
+              <div id="uploadList" class="record-list compact"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="dashboardView" aria-labelledby="dashboardTitle">
+          <div class="section-head">
+            <div>
+              <h2 id="dashboardTitle">Operations dashboard</h2>
+              <p>Lightweight analytics for supervisors to spot throughput, quality, and review bottlenecks.</p>
+            </div>
+          </div>
+          <div class="metric-grid" id="metricGrid"></div>
+          <div class="analytics-grid">
+            <section>
+              <h3>Shift summary</h3>
+              <div id="shiftSummary" class="summary-table"></div>
+            </section>
+            <section>
+              <h3>Machine summary</h3>
+              <div id="machineSummary" class="summary-table"></div>
+            </section>
+            <section>
+              <h3>Exceptions by type</h3>
+              <div id="exceptionSummary" class="summary-table"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

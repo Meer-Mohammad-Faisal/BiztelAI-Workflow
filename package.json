@@ -1,0 +1,23 @@
+{
+  "name": "biztelai-workflow-automation",
+  "version": "1.0.0",
+  "description": "AI-powered workflow automation prototype for handwritten manufacturing documents.",
+  "main": "server.js",
+  "scripts": {
+    "build": "npm run check",
+    "dev": "node server.js",
+    "preview": "node server.js",
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/app.js",
+    "vercel-build": "npm run check"
+  },
+  "keywords": [
+    "ocr",
+    "manufacturing",
+    "workflow",
+    "operations",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT"
+}
