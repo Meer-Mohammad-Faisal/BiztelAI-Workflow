@@ -130,15 +130,4 @@ vercel --prod
 
 The included `vercel.json` keeps clean URLs enabled, serves static assets with cache headers, and rewrites app routes back to `index.html`.
 
-## Submission notes
 
-The repository includes:
-
-- Complete source code
-- `.env.example`
-- `README.md`
-- `AI_WORKFLOW.md`
-- `docs/DEMO_SCRIPT.md`
-- `sample-documents/shift-production-log.svg`
-
-Before submitting, record a short video following `docs/DEMO_SCRIPT.md` and deploy the folder to a static host.
